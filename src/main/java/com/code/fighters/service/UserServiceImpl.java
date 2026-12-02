@@ -1,6 +1,5 @@
 package com.code.fighters.service;
 
-import java.util.List;
 
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -32,14 +31,6 @@ public class UserServiceImpl implements UserService {
     @Override
     public UserResponseDTO getProfile(String email) {
         return userMapper.toDto(findByEmail(email));
-    }
-
-    @Override
-    public List<UserResponseDTO> getAllUsers() {
-        return userRepository.findAll()
-                .stream()
-                .map(userMapper::toDto)
-                .toList();
     }
 
     @Override

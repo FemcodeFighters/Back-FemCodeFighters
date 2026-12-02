@@ -1,7 +1,5 @@
 package com.code.fighters.controller;
 
-import java.util.List;
-
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -31,11 +29,6 @@ public class UserController {
     public ResponseEntity<UserResponseDTO> getProfile(
             @AuthenticationPrincipal(expression = "username") String email) {
         return ResponseEntity.ok(userService.getProfile(email));
-    }
-
-    @GetMapping
-    public ResponseEntity<List<UserResponseDTO>> getAllUsers() {
-        return ResponseEntity.ok(userService.getAllUsers());
     }
 
     @PatchMapping("/email")
